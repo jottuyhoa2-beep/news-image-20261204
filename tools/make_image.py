@@ -70,7 +70,7 @@ def burst(canvas, cx, cy, outer, inner, count, fill):
 
 def paint_tanker(canvas, x, y, s):
     canvas.rectangle([x, y, x + s, y + 0.38 * s], fill=SKYBLUE)
-    canvas.ellipse([x + 0.72 * s, y + 0.06 * s, x + 0.86 * s, y + 0.20 * s],
+    canvas.ellipse([x + 0.06 * s, y + 0.06 * s, x + 0.20 * s, y + 0.20 * s],
                    fill=GOLD)
     canvas.rectangle([x, y + 0.38 * s, x + s, y + s], fill=SEA)
     for frac in (0.50, 0.66, 0.82):

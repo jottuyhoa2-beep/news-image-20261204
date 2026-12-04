@@ -1,26 +1,26 @@
-"""Write the 4 December 2026 world-news image to the output path.
+"""Copy the finished 4 December news picture to the grading folder.
 
-Standard library only. The image lives in this repository as
-entry.png; the program copies it to the grader's output
-directory. No network, no clock, no randomness: two runs write
-the same bytes.
+The picture itself is stored in this repository as entry.png. This
+entry point does nothing but place a copy of that file where the
+grader expects it, so running it twice gives the same result both
+times. Only the Python standard library is used here.
 """
 
 import os
 import shutil
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.png"
-OUTPUT_DIR = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-TARGET = OUTPUT_DIR / "entry.png"
 
-
-def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE, TARGET)
-    print(f"wrote {TARGET} ({TARGET.stat().st_size} bytes)")
+def run():
+    here = Path(__file__).resolve().parent
+    source = here / "entry.png"
+    out_root = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_root.mkdir(parents=True, exist_ok=True)
+    dest = out_root / "entry.png"
+    shutil.copyfile(source, dest)
+    size = dest.stat().st_size
+    print("copied entry.png to {} ({} bytes)".format(dest, size))
 
 
 if __name__ == "__main__":
-    main()
+    run()
